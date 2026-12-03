@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const required = ['index.html', 'styles.css', 'script.js', 'assets/hero.png', 'assets/hero.webp', 'assets/og.png', 'assets/spotlock-camera.png', 'assets/kaulist.png', 'assets/chanriva.png', 'assets/pc-renamer.png', 'fonts/IBMPlexSansJP-Regular.woff2', 'fonts/IBMPlexSansJP-Medium.woff2', 'fonts/IBMPlexSansJP-SemiBold.woff2', 'fonts/OFL.txt', 'provenance/index.html', 'robots.txt', 'sitemap.xml'];
+const required = ['index.html', 'styles.css', 'product-pages.css', 'script.js', 'assets/hero.png', 'assets/hero.webp', 'assets/og.png', 'assets/spotlock-camera.png', 'assets/kaulist.png', 'assets/chanriva.png', 'assets/pc-renamer.png', 'fonts/IBMPlexSansJP-Regular.woff2', 'fonts/IBMPlexSansJP-Medium.woff2', 'fonts/IBMPlexSansJP-SemiBold.woff2', 'fonts/OFL.txt', 'provenance/index.html', 'robots.txt', 'sitemap.xml'];
 for (const relative of required) await fs.access(path.join(root, relative));
 const html = await fs.readFile(path.join(root, 'index.html'), 'utf8');
 if ((html.match(/<h1\b/g) || []).length !== 1) throw new Error('index.html must contain exactly one h1');
@@ -16,3 +16,17 @@ if (!html.includes('>PC Renamer<')) throw new Error('PC Renamer spelling is miss
 if (!html.includes('alt="盤面を見つめながら碁石入れに手を伸ばす人物の線画"')) throw new Error('Hero alt text is missing');
 if (!html.includes('property="og:image"') || !html.includes('summary_large_image')) throw new Error('Social preview metadata is missing');
 console.log(`Checked ${required.length} required files.`);
+
+const sitemap = await fs.readFile(path.join(root, 'sitemap.xml'), 'utf8');
+const build = await fs.readFile(path.join(root, 'scripts/build.mjs'), 'utf8');
+const pages = [...html.matchAll(/href="\/products\/([a-z0-9-]+)\/"/g)].map(match => match[1]);
+if (pages.length === 0 || new Set(pages).size !== pages.length) throw new Error('Product links are missing or duplicated');
+for (const slug of pages) {
+  const file = `products/${slug}/index.html`;
+  const page = await fs.readFile(path.join(root, file), 'utf8');
+  const canonical = `https://shinp-studio.com/products/${slug}/`;
+  if ((page.match(/<h1\b/g) || []).length !== 1 || !page.includes('id="main"')) throw new Error(`Invalid page structure: ${file}`);
+  if (!page.includes(`rel="canonical" href="${canonical}"`) || !sitemap.includes(`<loc>${canonical}</loc>`) || !build.includes(`'${file}'`)) throw new Error(`Missing canonical, sitemap, or build entry: ${file}`);
+  if (!/<a class="button button-primary" href="https:\/\//.test(page)) throw new Error(`Missing supported product entry point: ${file}`);
+}
+console.log(`Checked ${pages.length} product landing pages.`);
