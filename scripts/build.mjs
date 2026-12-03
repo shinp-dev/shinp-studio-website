@@ -6,7 +6,14 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const sourceFiles = [
-  'index.html', 'styles.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+  'index.html', 'styles.css', 'product-pages.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+  'products/dokoiku/index.html',
+  'products/othello-scout/index.html',
+  'products/domain-shield/index.html',
+  'products/packet-lab/index.html',
+  'products/sleek-manual-maker/index.html',
+  'products/smart-feedback-hub/index.html',
+  'products/phone-transfer/index.html',
   'assets/hero.png', 'assets/hero.webp', 'assets/og.png', 'assets/spotlock-camera.png', 'assets/kaulist.png', 'assets/chanriva.png', 'assets/pc-renamer.png',
   'fonts/IBMPlexSansJP-Regular.woff2', 'fonts/IBMPlexSansJP-Medium.woff2',
   'fonts/IBMPlexSansJP-SemiBold.woff2', 'fonts/OFL.txt', 'provenance/index.html'
