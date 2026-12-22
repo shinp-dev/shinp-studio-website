@@ -34,6 +34,7 @@
         <div class="resource-actions">
           <a class="button button-primary resource-download" href="/resources/privacy-checklist/privacy-checklist.pdf" download="privacy-checklist.pdf">無料PDFをダウンロード<span aria-hidden="true">↓</span></a>
           <a class="resource-text-link" href="/resources/privacy-checklist/privacy-checklist.pdf" target="_blank" rel="noopener">ブラウザでPDFを開く ↗</a>
+          <a class="resource-text-link" href="#video">解説動画を見る（9分38秒）↓</a>
         </div>
         <p class="resource-fineprint">会員登録不要・無料・約386 KB</p>
         <div class="resource-outline">
@@ -54,6 +55,15 @@
         <figcaption>印刷用プレビュー（A4・片面）</figcaption>
       </figure>
     </article>
+    <section class="resource-sources" id="video" aria-labelledby="video-title">
+      <p class="eyebrow">VIDEO / しんぷ通信</p>
+      <h2 id="video-title">会員登録していないのに住所が漏れる？</h2>
+      <p class="resources-lead">個人情報漏洩でできること・できないことを、9分38秒の解説動画で紹介しています。</p>
+      <button type="button" class="button button-primary resource-download" id="load-video" aria-controls="video-player">このページで動画を見る <span aria-hidden="true">▶</span></button>
+      <p class="resource-fineprint" id="video-privacy-note">再生ボタンを押すまではYouTubeへ接続しません。</p>
+      <iframe id="video-player" hidden width="960" height="540" style="width:100%;max-width:960px;height:auto;aspect-ratio:16/9;border:0;" title="会員登録していないのに住所が漏れる？個人情報漏洩でできること・できないこと【保存版】" data-src="https://www.youtube-nocookie.com/embed/D_ANZWUJjS8?autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+      <p><a class="resource-text-link" href="https://youtu.be/D_ANZWUJjS8" target="_blank" rel="noopener">YouTubeで見る ↗</a></p>
+    </section>
     <section class="resource-sources" aria-labelledby="sources-title">
       <p class="eyebrow">REFERENCES</p>
       <h2 id="sources-title">参考資料</h2>
@@ -68,5 +78,15 @@
   </main>
   <footer class="site-footer"><div class="shell footer-inner"><div><a class="wordmark footer-wordmark" href="/">Shinp Studio<span class="wordmark-dot">.</span></a><p class="copyright">© <span id="copyright-year">2026</span> Shinp Studio</p></div><nav class="footer-nav" aria-label="フッターナビゲーション"><a href="/#products">Products</a><a href="/resources/" aria-current="page">Resources</a><a href="/provenance/">Provenance</a></nav></div></footer>
   <script src="/script.js" defer></script>
+  <script>
+    document.getElementById("load-video").addEventListener("click", function () {
+      const player = document.getElementById("video-player");
+      player.src = player.dataset.src;
+      player.hidden = false;
+      this.hidden = true;
+      document.getElementById("video-privacy-note").hidden = true;
+      player.focus();
+    }, { once: true });
+  </script>
 </body>
 </html>
