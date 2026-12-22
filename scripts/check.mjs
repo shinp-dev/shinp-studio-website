@@ -30,3 +30,24 @@ for (const slug of pages) {
   if (!/<a class="button button-primary" href="https:\/\//.test(page)) throw new Error(`Missing supported product entry point: ${file}`);
 }
 console.log(`Checked ${pages.length} product landing pages.`);
+
+// Resources are public, static and included in the same attested artifact.
+const resources = [
+  'resources/index.html', 'resources/resources.css',
+  'resources/privacy-checklist/index.html', 'resources/privacy-checklist/privacy-checklist.pdf',
+  'resources/privacy-checklist/preview.png'
+];
+for (const file of resources) {
+  await fs.access(path.join(root, file));
+  if (!build.includes(`'${file}'`)) throw new Error(`Resource missing from build: ${file}`);
+}
+for (const file of ['resources/index.html', 'resources/privacy-checklist/index.html']) {
+  const page = await fs.readFile(path.join(root, file), 'utf8');
+  const canonical = `https://shinp-studio.com/${file.replace('index.html','')}`;
+  if ((page.match(/<h1\b/g) || []).length !== 1 || !page.includes('id="main"') || !page.includes(`rel="canonical" href="${canonical}"`) || !sitemap.includes(`<loc>${canonical}</loc>`)) throw new Error(`Invalid resource page: ${file}`);
+  if (!page.includes('href="/resources/privacy-checklist/privacy-checklist.pdf"') || !page.includes('download="privacy-checklist.pdf"')) throw new Error(`Missing PDF download: ${file}`);
+}
+if (!html.includes('href="/resources/">Resources</a>')) throw new Error('Resources navigation missing');
+const pdf = await fs.readFile(path.join(root, 'resources/privacy-checklist/privacy-checklist.pdf'));
+if (pdf.subarray(0,5).toString('ascii') !== '%PDF-') throw new Error('Invalid PDF header');
+console.log('Checked resources, canonical URLs, PDF, and build entries.');

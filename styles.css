@@ -152,3 +152,10 @@ h1 { max-width: 12em; margin-bottom: 30px; font-size: clamp(2.3rem, 3.6vw, 3.25r
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Keep the three navigation destinations usable on narrow screens. */
+@media (max-width: 480px) {
+  .header-inner { flex-wrap: wrap; gap: 4px 12px; padding-block: 10px; }
+  .main-nav, .footer-nav { gap: 14px; flex-wrap: wrap; }
+  .footer-inner { flex-wrap: wrap; gap: 12px; align-items: flex-start; }
+}

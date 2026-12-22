@@ -7,6 +7,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
 const sourceFiles = [
   'index.html', 'styles.css', 'product-pages.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
+  'resources/index.html', 'resources/resources.css',
+  'resources/privacy-checklist/index.html', 'resources/privacy-checklist/privacy-checklist.pdf', 'resources/privacy-checklist/preview.png',
   'products/dokoiku/index.html',
   'products/othello-scout/index.html',
   'products/domain-shield/index.html',
