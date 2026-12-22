@@ -83,7 +83,7 @@
       const player = document.getElementById("video-player");
       player.src = player.dataset.src;
       player.hidden = false;
-      this.hidden = true;
+      this.remove();
       document.getElementById("video-privacy-note").hidden = true;
       player.focus();
     }, { once: true });
