@@ -8,6 +8,7 @@ const out = path.join(root, 'dist');
 const sourceFiles = [
   'index.html', 'styles.css', 'product-pages.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
   'resources/index.html', 'resources/resources.css',
+  'resources/smartphone-support/index.html', 'resources/smartphone-support/support.css', 'resources/smartphone-support/support.js', 'resources/smartphone-support/smartphone_support_jp_2026-12-28.csv',
   'resources/manga-guide/index.html', 'resources/manga-guide/guide.css', 'resources/manga-guide/guide.js',
   'resources/privacy-checklist/index.html', 'resources/privacy-checklist/privacy-checklist.pdf', 'resources/privacy-checklist/preview.png',
   'products/dokoiku/index.html',
