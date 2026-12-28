@@ -44,6 +44,60 @@ assert.equal(filter({basis:'conflict'}).length,24);
 assert.equal(filter({basis:'unknown'}).length,126);
 assert.equal(filter({basis:'product-end'}).length,5);
 assert.equal(filter({query:'Ｐｉｘｅｌ ８ａ'})[0].deadline,'2031-05');
+
+// Spoken Japanese model names should return the same records as compact Latin spellings.
+for (const [japanese,latin] of [
+  [
+    "アイフォン１１",
+    "iPhone11"
+  ],
+  [
+    "アイホン11",
+    "iPhone11"
+  ],
+  [
+    "アイフォーン １１",
+    "iPhone11"
+  ],
+  [
+    "ピクセル６",
+    "Pixel6"
+  ],
+  [
+    "ピクセル８ａ",
+    "Pixel8a"
+  ],
+  [
+    "アクオスウィッシュ2",
+    "AQUOS wish2"
+  ],
+  [
+    "アクオス ウィッシュ２ docomo",
+    "AQUOS wish2 docomo"
+  ],
+  [
+    "アクオス ウィッシュ２ SHG08",
+    "AQUOS wish2 SHG08"
+  ],
+  [
+    "ギャラクシーＳ２２",
+    "GalaxyS22"
+  ],
+  [
+    "ギャラクシーａ２２ ５ｇ",
+    "GalaxyA22 5G"
+  ],
+  [
+    "ＳＨ−５１Ｃ",
+    "SH-51C"
+  ]
+]) {
+  const expected=filter({query:latin}).map(r=>r.id);
+  assert.ok(expected.length>0,latin+' must match');
+  assert.deepEqual(filter({query:japanese}).map(r=>r.id),expected,japanese);
+}
+assert.equal(filter({query:'アクオスウィッシュ2',brand:'シャープ'}).length,3);
+assert.equal(filter({query:'アクオスウィッシュ2',brand:'Apple'}).length,0);
 assert.equal(filter({query:'SH-51C'})[0].deadline,'2027-03');
 assert.equal(filter({query:'AQUOS wish2 docomo'})[0].variant,'SH-51C');
 assert.equal(filter({query:'AQUOS wish2 SHG08'})[0].deadline,'2025-05');
