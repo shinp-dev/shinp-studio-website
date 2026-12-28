@@ -53,3 +53,5 @@ if (pdf.subarray(0,5).toString('ascii') !== '%PDF-') throw new Error('Invalid PD
 console.log('Checked resources, canonical URLs, PDF, and build entries.');
 
 await import('./check-manga-guide.mjs');
+
+await import('./check-smartphone-support.mjs');
