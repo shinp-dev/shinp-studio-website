@@ -39,3 +39,9 @@
   .resource-actions .button { width: 100%; }
   .resource-info .resource-text-link { display: block; }
 }
+
+.manga-resource-thumb { min-height:190px; display:flex; align-items:stretch; }
+.manga-resource-art { display:flex; flex:1; flex-direction:column; gap:12px; justify-content:center; border:1px solid #afafa9; background:var(--paper); padding:16px; color:var(--ink); }
+.manga-resource-art small { font-size:.6rem; font-weight:600; letter-spacing:.12em; }
+.manga-resource-art strong { font-size:1.65rem; font-weight:600; letter-spacing:-.05em; line-height:1.35; }
+.manga-resource-art > span { font-size:.75rem; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }

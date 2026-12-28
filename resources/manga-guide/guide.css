@@ -1,0 +1,68 @@
+.manga-main h1 { max-width: none; }
+.guide-meta { display:flex; flex-wrap:wrap; gap:8px 20px; color:var(--muted); margin:24px 0; font-size:.84rem; font-weight:600; }
+.guide-meta span + span::before { content:"·"; margin-inline-end:12px; color:var(--muted); }
+.guide-disclaimer { border-left:3px solid var(--ink); padding:8px 16px; font-size:.84rem; color:var(--muted); max-width:75ch; margin-bottom:30px; }
+.guide-search { border:1px solid var(--line); background:#fbfbf9; padding:clamp(16px,3vw,30px); margin:24px 0; }
+.guide-fields { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(100px,.5fr) minmax(100px,.5fr) minmax(0,1.5fr); gap:16px; align-items:end; }
+.guide-fields > div { min-width:0; }
+.guide-fields label { display:block; font-weight:600; font-size:.86rem; margin-bottom:6px; }
+.guide-fields input,.guide-fields select { width:100%; min-height:48px; box-sizing:border-box; border:1px solid #a6a6a0; border-radius:0; padding:8px 12px; font:inherit; color:var(--ink); background:white; }
+.guide-fields input:focus-visible,.guide-fields select:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.guide-fields input[aria-invalid="true"] { border-color:#a11d1d; }
+.guide-controls { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-top:20px; }
+.guide-controls p { margin:0; font-weight:600; font-size:1rem; }
+.guide-controls button { color:var(--ink); background:transparent; cursor:pointer; font-family:inherit; }
+.guide-controls button:hover { color:var(--paper); background:var(--ink); }
+.guide-help { color:var(--muted); font-size:.82rem; margin:12px 0 0; }
+.guide-error { color:#8b1717; margin:8px 0; font-weight:600; }
+.guide-nav { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:24px 0 32px; }
+.guide-nav a { min-height:44px; display:inline-flex; align-items:center; border:1px solid var(--line); padding:7px 14px; font-size:.86rem; text-decoration:underline; text-underline-offset:4px; }
+.guide-nav a:hover { background:var(--soft); }
+.guide-work { border-top:1px solid var(--line); padding-top:26px; margin-bottom:48px; scroll-margin-top:16px; }
+.guide-work-head { display:flex; justify-content:space-between; align-items:flex-start; gap:24px; margin-bottom:20px; }
+.guide-work-head > div { min-width:0; max-width:65ch; }
+.guide-work-head .eyebrow { margin-bottom:10px; }
+.guide-work-head h2 { font-size:clamp(1.4rem,3vw,2.05rem); line-height:1.5; margin-bottom:12px; letter-spacing:-.04em; }
+.guide-work-head p:not(.eyebrow) { color:var(--muted); font-size:.88rem; margin-bottom:0; }
+.guide-work-head .button { flex-shrink:0; }
+.guide-rows { padding:0; list-style:none; margin:0; border-top:1px solid var(--line); }
+.guide-row { display:flex; justify-content:space-between; align-items:center; gap:24px; padding:14px 0; border-bottom:1px solid var(--line); }
+.guide-row-copy { min-width:0; }
+.guide-chapter { display:flex; flex-wrap:wrap; align-items:baseline; column-gap:12px; font-size:1.26rem; font-weight:600; margin:0; font-variant-numeric:tabular-nums; }
+.guide-chapter span { color:var(--muted); font-size:.96rem; }
+.guide-row h3 { font-size:1rem; font-weight:500; line-height:1.6; margin:3px 0 0; overflow-wrap:anywhere; }
+.guide-rank { color:var(--muted); font-size:.82rem; margin:3px 0 0; }
+.guide-row-link { flex-shrink:0; display:inline-flex; align-items:center; gap:7px; padding:8px 0; min-height:44px; font-size:.86rem; font-weight:600; text-decoration:underline; text-underline-offset:3px; }
+.guide-empty,.guide-no-results,.guide-nearby { color:var(--ink); font-size:.9rem; border:1px solid #b8b8b1; padding:12px; background:var(--soft); }
+.guide-sources { margin:20px 0 0; font-size:.84rem; color:var(--muted); }
+.guide-sources summary { font-weight:600; min-height:44px; cursor:pointer; color:var(--ink); padding:10px 0; }
+.guide-sources a { text-decoration:underline; text-underline-offset:3px; }
+.guide-sources ul { padding-inline-start:1.5em; margin-bottom:0; }
+.manga-main [hidden] { display:none !important; }
+@media (max-width:860px) { .guide-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } .guide-fields > div:first-child,.guide-fields > div:last-child { grid-column:1/-1; } }
+@media (max-width:600px) { .guide-work-head { flex-direction:column; align-items:stretch; gap:14px; } .guide-work-head .button { width:100%; } .guide-row { gap:12px; } .guide-row-link { font-size:.79rem; } .guide-meta span + span::before { display:none; } }
+@media (max-width:350px) { .guide-row { align-items:flex-start; flex-direction:column; gap:4px; } .guide-row-link { padding-top:0; } }
+.guide-chapters { margin:0 0 18px; border:1px solid var(--line); padding:0 14px; background:#fbfbf9; font-size:.86rem; }
+.guide-chapters summary { min-height:44px; font-weight:600; cursor:pointer; padding:10px 0; }
+.guide-chapters p { color:var(--muted); margin:0; }
+.guide-chapters ul { list-style:none; padding:0; margin:10px 0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 16px; }
+.guide-chapters a { display:flex; gap:10px; align-items:baseline; padding:8px 0; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
+.guide-chapter-time { color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
+@media(max-width:600px) { .guide-chapters ul { grid-template-columns:1fr; } }
+
+/* Keep the search controls above the fold, rather than spending the first screen on the introduction. */
+.manga-main { padding-block:clamp(26px,4vw,52px); }
+.manga-main > .resource-back { margin-bottom:18px; }
+.manga-main > .eyebrow { margin-bottom:12px; }
+.manga-main h1 { font-size:clamp(2rem,4vw,3.25rem); margin-bottom:14px; }
+.manga-main .resources-lead { line-height:1.7; margin-bottom:10px; }
+.guide-meta { margin:12px 0 16px; gap:6px 16px; }
+.guide-search { margin:16px 0 18px; }
+.guide-disclaimer { margin-bottom:18px; }
+@media(min-width:860px) { .manga-main h1 br { display:none; } }
+@media(max-width:600px) {
+  .manga-main .resources-lead { font-size:.9rem; }
+  .manga-main .guide-fields { gap:10px; }
+  .manga-main .guide-controls { margin-top:12px; }
+  .guide-meta { font-size:.78rem; }
+}

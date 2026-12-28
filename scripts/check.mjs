@@ -51,3 +51,5 @@ if (!html.includes('href="/resources/">Resources</a>')) throw new Error('Resourc
 const pdf = await fs.readFile(path.join(root, 'resources/privacy-checklist/privacy-checklist.pdf'));
 if (pdf.subarray(0,5).toString('ascii') !== '%PDF-') throw new Error('Invalid PDF header');
 console.log('Checked resources, canonical URLs, PDF, and build entries.');
+
+await import('./check-manga-guide.mjs');
