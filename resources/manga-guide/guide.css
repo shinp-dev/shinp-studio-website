@@ -49,3 +49,20 @@
 .guide-chapters a { display:flex; gap:10px; align-items:baseline; padding:8px 0; min-height:44px; text-decoration:underline; text-underline-offset:3px; }
 .guide-chapter-time { color:var(--muted); font-variant-numeric:tabular-nums; flex-shrink:0; }
 @media(max-width:600px) { .guide-chapters ul { grid-template-columns:1fr; } }
+
+/* Keep the search controls above the fold, rather than spending the first screen on the introduction. */
+.manga-main { padding-block:clamp(26px,4vw,52px); }
+.manga-main > .resource-back { margin-bottom:18px; }
+.manga-main > .eyebrow { margin-bottom:12px; }
+.manga-main h1 { font-size:clamp(2rem,4vw,3.25rem); margin-bottom:14px; }
+.manga-main .resources-lead { line-height:1.7; margin-bottom:10px; }
+.guide-meta { margin:12px 0 16px; gap:6px 16px; }
+.guide-search { margin:16px 0 18px; }
+.guide-disclaimer { margin-bottom:18px; }
+@media(min-width:860px) { .manga-main h1 br { display:none; } }
+@media(max-width:600px) {
+  .manga-main .resources-lead { font-size:.9rem; }
+  .manga-main .guide-fields { gap:10px; }
+  .manga-main .guide-controls { margin-top:12px; }
+  .guide-meta { font-size:.78rem; }
+}
