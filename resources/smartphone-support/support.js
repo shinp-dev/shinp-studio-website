@@ -41,7 +41,14 @@
     });
   }
   function filterRecords(records, q={}) {
-    const terms=normalize(q.query).split(/\s+/).map(compact).filter(Boolean);
+    // Normalize common spoken Japanese model names without splitting model numbers.
+    const terms=normalize(q.query)
+      .replace(/アイ[フホ]ォ?ー?ン[\s-]*(?=\d)/g,'iphone')
+      .replace(/ピクセル[\s-]*(?=\d)/g,'pixel')
+      .replace(/アクオス\s*(?=ウ[ィイ]ッシュ)/g,'aquos ')
+      .replace(/ウ[ィイ]ッシュ[\s-]*(?=\d)/g,'wish')
+      .replace(/ギャラクシー[\s-]*([sa])[\s-]*(?=\d)/g,'galaxy$1')
+      .split(/\s+/).map(compact).filter(Boolean);
     return records.filter(r=>(!q.os||r.os===q.os)&&(!q.status||r.statusGroup===q.status)&&(!q.basis||r.basisGroup===q.basis)&&(!q.brand||r.brand===q.brand)&&terms.every(t=>r.words.includes(t)));
   }
   function deadlineText(v){return v?(v.length===4?v+'年':v.slice(0,4)+'年'+Number(v.slice(5))+'月'):'記載なし';}
