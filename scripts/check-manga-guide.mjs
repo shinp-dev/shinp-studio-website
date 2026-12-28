@@ -23,7 +23,7 @@ for (const file of ['resources/manga-guide/index.html', 'resources/manga-guide/g
 }
 assert.equal((page.match(/<img\b|<iframe\b|<video\b/g) || []).length, 0, 'Guide should not load third-party images or media');
 const groups = {};
-const video = { kingdom: '48BJw-D-YiE', hunter: 'S2UmsIqO6_o', tennis: 'WG8Sn7oo__E', 'new-tennis': 'WG8Sn7oo__E' };
+const video = { kingdom: '48BJw-D-YiE', hunter: 'S2UmsIqO6_o', tennis: 'OheQEL8W7SY', 'new-tennis': 'OheQEL8W7SY' };
 for (const group of page.matchAll(/<section class="guide-work" id="([^"]+)"[^>]*>([\s\S]*?)<\/section>/g)) {
   const series = group[1], body = group[2];
   const rows = [...body.matchAll(/<li id="([^"]+)" class="guide-row" data-volume="(\d*)" data-start="(\d+)" data-end="(\d+)" data-words="([^"]*)"[^>]*>([\s\S]*?)<\/li>/g)].map(match => {
@@ -69,7 +69,7 @@ assert.equal(match('tennis', { chapter: 1 }).rows[0].volume, 1);
 assert.equal(match('tennis', { chapter: 7 }).rows.length, 2);
 assert.equal(match('kingdom', { volume: 18, allowNearby: false }).rows.length, 0);
 assert.ok(page.includes('href="https://youtu.be/S2UmsIqO6_o?t=266"')); // anime continuation, source chapter at 04:26
-assert.ok(page.includes('href="https://youtu.be/WG8Sn7oo__E?t=241"')); // new series chapter at 04:01
-assert.ok(page.includes('href="https://youtu.be/WG8Sn7oo__E?t=204"')); // old series final at 03:24
+assert.ok(page.includes('href="https://youtu.be/OheQEL8W7SY?t=241"')); // new series chapter at 04:01
+assert.ok(page.includes('href="https://youtu.be/OheQEL8W7SY?t=204"')); // old series final at 03:24
 assert.equal((page.match(/class="guide-chapters"/g) || []).length, 3);
 console.log('Checked 150 manga index rows, links, no-media policy, and 22 search/normalization cases.');
