@@ -68,4 +68,8 @@ assert.equal(match('new-tennis', { chapter: 1 }).rows[0].volume, 1);
 assert.equal(match('tennis', { chapter: 1 }).rows[0].volume, 1);
 assert.equal(match('tennis', { chapter: 7 }).rows.length, 2);
 assert.equal(match('kingdom', { volume: 18, allowNearby: false }).rows.length, 0);
+assert.ok(page.includes('href="https://youtu.be/S2UmsIqO6_o?t=266"')); // anime continuation, source chapter at 04:26
+assert.ok(page.includes('href="https://youtu.be/WG8Sn7oo__E?t=241"')); // new series chapter at 04:01
+assert.ok(page.includes('href="https://youtu.be/WG8Sn7oo__E?t=204"')); // old series final at 03:24
+assert.equal((page.match(/class="guide-chapters"/g) || []).length, 3);
 console.log('Checked 150 manga index rows, links, no-media policy, and 22 search/normalization cases.');
