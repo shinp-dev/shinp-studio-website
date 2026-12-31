@@ -17,6 +17,10 @@ npm run build
 
 `npm run build` は公開対象を `dist/` に一度だけ生成し、公開ファイルの SHA-256 manifest と `provenance/provenance.json` を同じ成果物へ書き出します。
 
+### スマートフォン更新期限・メーカー別静的一覧
+
+検索ページと同じ公開CSVから、ビルド時にメーカー別一覧と全ブランドの目次を生成する。各機種の期限・目安、型番、更新状況、根拠・出典をHTMLの本文に保持する。生成したページをサイトマップと公開manifestに含める。検索用JavaScriptは従来どおり維持する。データ更新時はCSVを正本として検品し、ブランド増減には明示的なslug対応を追加する。開発サーバーで生成ページを閲覧するには先にビルドする。クロールやAI回答での引用・流入を保証するものではない。
+
 ## GitHub Actions / Cloudflare Pages
 
 Pull request では `check` と `build` だけを実行し、本番用 Secret、リリース時刻、デプロイ処理にはアクセスしません。
