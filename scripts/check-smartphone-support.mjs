@@ -130,3 +130,34 @@ assert.ok(page.includes('download="smartphone_support_jp_2026-12-28.csv"'));
 for(const f of ['index.html','support.css','support.js','smartphone_support_jp_2026-12-28.csv'])assert.ok(build.includes("'"+base+f+"'"));
 assert.ok(!/github\.com\/shinp-dev\/For-dots|libfile_|@gmail\.com|@jec\.ac\.jp/.test(csv+page+script));
 console.log('Checked smartphone support: 518 CSV rows, 438 models, 16 brands, status/basis totals, representative filters, source URL safety, pagination, and existing resources.');
+
+import { makeStaticSupportPages, addStaticSupportSitemap, brandSlugs, escapeHTML } from './smartphone-static.mjs';
+const staticPages=makeStaticSupportPages(csv);
+assert.equal(staticPages.size,17);
+const allIds=[];
+for(const [file,contents] of staticPages) {
+  const url='https://shinp-studio.com/'+file.replace(/index\.html$/,'');
+  assert.ok(contents.includes('rel="canonical" href="'+url+'"'));
+  assert.equal((contents.match(/<h1\b/g)||[]).length,1);
+  assert.ok(!/<script\b/i.test(contents));
+  assert.ok(contents.includes('https://youtu.be/sAEdWs3vt-A'));
+  assert.ok(contents.includes('調査基準日'));
+  allIds.push(...[...contents.matchAll(/data-record-id="(\d+)"/g)].map(m=>Number(m[1])));
+}
+assert.deepEqual(allIds.sort((a,b)=>a-b),all.map(r=>r.id));
+const rootStatic=staticPages.get(base+'by-brand/index.html');
+for(const [brand,slug] of Object.entries(brandSlugs)){
+ const file=base+'by-brand/'+slug+'/index.html', contents=staticPages.get(file);
+ assert.ok(contents && rootStatic.includes('href="/'+file.replace(/index\.html$/,'')+'"'));
+ for(const r of all.filter(r=>r.brand===brand)){
+  assert.ok(contents.includes('id="phone-row-'+r.id+'"'));
+  assert.ok(contents.includes(escapeHTML(r.model)) && contents.includes(escapeHTML(deadlineText(r.deadline))) && contents.includes(escapeHTML(r.basis)));
+  for(const source of r.sources)assert.ok(contents.includes('href="'+escapeHTML(source.url)+'"'));
+ }
+}
+assert.ok(page.includes('href="/'+base+'by-brand/"'));
+assert.equal(escapeHTML('<img src=x onerror="a">&'), '&lt;img src=x onerror=&quot;a&quot;&gt;&amp;');
+const expandedSitemap=addStaticSupportSitemap(sitemap,staticPages);
+for(const file of staticPages.keys())assert.ok(expandedSitemap.includes('<loc>https://shinp-studio.com/'+file.replace(/index\.html$/,'')+'</loc>'));
+assert.ok(!/github\.com\/shinp-dev\/For-dots|libfile_|@gmail\.com|@jec\.ac\.jp/.test([...staticPages.values()].join('')));
+console.log('Checked 17 static smartphone pages: 518 unique row IDs, all brands and source URLs, escaping, canonical links, no JS dependency, sitemap.');
