@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { makeStaticSupportPages, addStaticSupportSitemap } from './smartphone-static.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -33,7 +34,19 @@ for (const relative of sourceFiles) {
   const target = path.join(out, relative);
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.copyFile(source, target);
-  const digest = createHash('sha256').update(await fs.readFile(source)).digest('hex');
+  
+}
+const csv = await fs.readFile(path.join(root,'resources/smartphone-support/smartphone_support_jp_2026-12-28.csv'),'utf8');
+const staticPages = makeStaticSupportPages(csv);
+for (const [relative, contents] of staticPages) {
+  const target = path.join(out, relative);
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.writeFile(target, contents, 'utf8');
+}
+const sitemapTarget = path.join(out,'sitemap.xml');
+await fs.writeFile(sitemapTarget, addStaticSupportSitemap(await fs.readFile(sitemapTarget,'utf8'), staticPages), 'utf8');
+for (const relative of [...sourceFiles,...staticPages.keys()]) {
+  const digest = createHash('sha256').update(await fs.readFile(path.join(out,relative))).digest('hex');
   manifestEntries.push({ digest, filePath: relative.replaceAll('\\', '/') });
 }
 manifestEntries.sort((a, b) => a.filePath.localeCompare(b.filePath));
@@ -56,5 +69,5 @@ const provenance = {
 };
 await fs.writeFile(path.join(out, 'provenance', 'provenance.json'), `${JSON.stringify(provenance, null, 2)}\n`);
 
-console.log(`Built ${sourceFiles.length} files into ${path.relative(root, out)}`);
+console.log(`Built ${manifestEntries.length} files into ${path.relative(root, out)}`);
 console.log(`Manifest SHA-256: ${manifestHash}`);
