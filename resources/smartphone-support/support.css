@@ -67,3 +67,15 @@
 @media(max-width:860px){.support-fields {grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media(max-width:650px){.support-meta {font-size:.8rem;} .support-lead{font-size:.9rem;} .support-card {grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 16px;} .support-card-name{grid-column:1/-1;} .support-card-advice{grid-column:1/-1;} .support-card-deadline{grid-column:1/-1;} .support-row-details{grid-column:1/-1;} .support-legend,.support-detail-list{grid-template-columns:1fr;} .support-fields{gap:10px;} .support-search select{font-size:.86rem;} .support-list h3{font-size:1.2rem;} .support-card-deadline{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:3px 8px;} .support-card-deadline .support-small-label {grid-column:1/-1;} .support-card-deadline .support-basis-label{grid-column:1/-1;} .support-badge {font-size:.73rem;}}
 @media(max-width:370px){.support-fields{grid-template-columns:1fr;} .support-card-deadline{grid-template-columns:1fr;} .support-search input::placeholder {font-size:.75rem;} }
+
+/* Crawlable, progressively accessible tabular data pages. */
+.static-actions {display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 22px;}
+.static-actions .button {white-space:normal;}
+.static-brand-links {display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;list-style:none;padding:0;margin:16px 0 32px;}
+.static-brand-links a {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px;border:1px solid var(--line);text-decoration:underline;text-underline-offset:4px;}
+.static-brand-links span {font-size:.8rem;color:var(--muted);}
+.support-static .static-row h2 {font-size:1.2rem;margin:4px 0 6px;line-height:1.4;overflow-wrap:anywhere;}
+.static-row-evidence {grid-column:1/-1;margin-top:0;font-size:.86rem;overflow-wrap:anywhere;}
+.static-row-evidence dd {margin-left:0;}
+.static-row-evidence a {overflow-wrap:anywhere;}
+@media(max-width:600px) {.static-brand-links {grid-template-columns:1fr 1fr;}.static-actions .button {width:100%;}}
