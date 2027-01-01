@@ -1,0 +1,16 @@
+name = "tama-storm-ranking"
+main = "worker.mjs"
+compatibility_date = "2026-09-01"
+workers_dev = true
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "BOARD"
+class_name = "RankBoard"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RankBoard"]
+
+[vars]
+TURNSTILE_SITE_KEY = "0x4AAAAAAHMUEfzRtFYqBJsy"
