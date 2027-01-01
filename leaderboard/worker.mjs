@@ -24,7 +24,7 @@ export default {async fetch(req,env){
  let body;try{const reader=req.body.getReader();let size=0,parts=[];while(true){const {done,value}=await reader.read();if(done)break;size+=value.length;if(size>MAX_BODY){await reader.cancel();return reply({error:'Request too large'},413)}parts.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const b of parts){bytes.set(b,offset);offset+=b.length}body=JSON.parse(new TextDecoder().decode(bytes))}catch{return reply({error:'Invalid request'},400)}
  const checked=validateEntry(body);if(checked.error)return reply(checked,400);
  if(typeof body.token!=='string'||!body.token||body.token.length>2048)return reply({error:'認証してください。'},400);
- let v;try{const r=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:body.token})});v=await r.json()}catch{return reply({error:'認証サービスが混雑しています。'},503)}
+ let v;try{const r=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret:env.TURNSTILE_SECRET_KEY,response:body.token}),signal:AbortSignal.timeout(8000)});if(!r.ok)throw new Error('siteverify');v=await r.json()}catch{return reply({error:'認証サービスが混雑しています。'},503)}
  if(!v.success||v.hostname!=='shinp-studio.com'||v.action!=='tama-rank')return reply({error:'認証に失敗しました。もう一度確認してください。'},403);
  return env.BOARD.getByName('weekly').fetch('https://internal/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(checked)});
 }};
