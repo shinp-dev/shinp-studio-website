@@ -62,3 +62,4 @@ for(const phrase of ['ゲスト購入','運営会社・利用目的・退会方�
 function assertChecklist(ok,message){if(!ok)throw new Error('Missing HTML checklist item: '+message);}
 assertChecklist(checklist.includes('id="checklist"')&&checklist.includes('href="#checklist"'),'visible HTML checklist');
 console.log('Checked HTML version of the existing PDF checklist.');
+await import('./check-tama-storm.mjs');
