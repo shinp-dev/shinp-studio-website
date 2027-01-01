@@ -3,6 +3,7 @@ import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeStaticSupportPages, addStaticSupportSitemap } from './smartphone-static.mjs';
+import { makeMangaWorkPages } from './manga-static.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const out = path.join(root, 'dist');
@@ -37,7 +38,8 @@ for (const relative of sourceFiles) {
   
 }
 const csv = await fs.readFile(path.join(root,'resources/smartphone-support/smartphone_support_jp_2026-12-28.csv'),'utf8');
-const staticPages = makeStaticSupportPages(csv);
+const mangaIndex = await fs.readFile(path.join(root,'resources/manga-guide/index.html'),'utf8');
+const staticPages = new Map([...makeStaticSupportPages(csv), ...makeMangaWorkPages(mangaIndex)]);
 for (const [relative, contents] of staticPages) {
   const target = path.join(out, relative);
   await fs.mkdir(path.dirname(target), { recursive: true });
