@@ -63,3 +63,9 @@ function assertChecklist(ok,message){if(!ok)throw new Error('Missing HTML checkl
 assertChecklist(checklist.includes('id="checklist"')&&checklist.includes('href="#checklist"'),'visible HTML checklist');
 console.log('Checked HTML version of the existing PDF checklist.');
 await import('./check-tama-storm.mjs');
+
+const batteryPath='resources/mobile-battery-comparison/index.html';
+const battery=await fs.readFile(path.join(root,batteryPath),'utf8');
+const batteryCSV=await fs.readFile(path.join(root,'resources/mobile-battery-comparison/comparison_2026-12-29.csv'),'utf8');
+if((battery.match(/<th scope="row">/g)||[]).length!==13 || batteryCSV.trim().split(/\r?\n/).length!==14 || (battery.match(/<h1\b/g)||[]).length!==1 || !battery.includes('rel="canonical" href="https://shinp-studio.com/resources/mobile-battery-comparison/"') || !sitemap.includes('https://shinp-studio.com/resources/mobile-battery-comparison/') || !build.includes(batteryPath) || !battery.includes('https://youtu.be/p3o5bivwqMY') || !battery.includes('調査基準日') || !battery.includes('発火しないわけではありません')) throw new Error('Battery resource data, source or metadata mismatch');
+console.log('Checked battery comparison: 13 rows, CSV, date, safety context and canonical.');
