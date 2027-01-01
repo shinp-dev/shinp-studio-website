@@ -73,3 +73,22 @@ assert.ok(page.includes('href="https://youtu.be/OheQEL8W7SY?t=241"')); // new se
 assert.ok(page.includes('href="https://youtu.be/OheQEL8W7SY?t=204"')); // old series final at 03:24
 assert.equal((page.match(/class="guide-chapters"/g) || []).length, 3);
 console.log('Checked 150 manga index rows, links, no-media policy, and 22 search/normalization cases.');
+
+import { makeMangaWorkPages } from './manga-static.mjs';
+const pages=makeMangaWorkPages(page);
+assert.equal(pages.size,4);
+for(const [series,rows] of Object.entries(groups)){
+ const file='resources/manga-guide/'+series+'/index.html';
+ const html=pages.get(file);
+ assert.ok(html && html.includes('rel="canonical" href="https://shinp-studio.com/resources/manga-guide/'+series+'/"'));
+ assert.ok(page.includes('href="/resources/manga-guide/'+series+'/"'));
+ assert.ok(!/<script\b|<img\b|<iframe\b/i.test(html));
+ assert.equal((html.match(/<h1\b/g)||[]).length,1);
+ assert.equal((html.match(/class="guide-row"/g)||[]).length,rows.length);
+ for(const row of rows){assert.ok(html.includes('id="'+row.id+'"'));assert.ok(html.includes(row.body));}
+ assert.ok(html.includes('2026年12月23〜27日'));
+ assert.ok(html.includes('href="/resources/manga-guide/?series='+series+'"'));
+ assert.ok(html.includes('class="guide-sources" open'));
+}
+assert.equal([...pages.values()].reduce((n,s)=>n+(s.match(/class="guide-row"/g)||[]).length,0),150);
+console.log('Checked four distinct crawlable manga pages, identical original rows, direct chapters, dates and sources.');
