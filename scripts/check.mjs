@@ -55,3 +55,10 @@ console.log('Checked resources, canonical URLs, PDF, and build entries.');
 await import('./check-manga-guide.mjs');
 
 await import('./check-smartphone-support.mjs');
+
+const checklist=await fs.readFile(path.join(root,'resources/privacy-checklist/index.html'),'utf8');
+for(const phrase of ['ゲスト購入','運営会社・利用目的・退会方法','多要素認証','予備コード','通知内のリンクを使わず','身分証の画像','本人申告','#9110','188','2026年12月22日版'])
+ assertChecklist(checklist.includes(phrase),phrase);
+function assertChecklist(ok,message){if(!ok)throw new Error('Missing HTML checklist item: '+message);}
+assertChecklist(checklist.includes('id="checklist"')&&checklist.includes('href="#checklist"'),'visible HTML checklist');
+console.log('Checked HTML version of the existing PDF checklist.');
