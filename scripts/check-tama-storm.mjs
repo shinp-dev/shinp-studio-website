@@ -1,8 +1,12 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {stageData,stageForWeek,weekStart,points} from '../games/tama-storm/stages.mjs';
-import {Game,P} from '../games/tama-storm/engine.mjs';
+import {Game,P,WEB_BALL_SPEED} from '../games/tama-storm/engine.mjs';
 import {validateEntry,updateTop,publicRows,rotate,cleanName,snapshot} from '../leaderboard/core.mjs';
+assert.equal(WEB_BALL_SPEED,0.8);
+const speedTest=new Game(stageData.stages[0]);
+assert(Math.abs(Math.hypot(speedTest.balls[0].vx,speedTest.balls[0].vy)-780*0.8)<1e-6);
+speedTest.serve(false);assert(Math.abs(Math.hypot(speedTest.balls[1].vx,speedTest.balls[1].vy)-870*0.8)<1e-6);
 const at=Date.parse('2027-01-04T00:00:00+09:00');
 assert.equal(weekStart(at-1),'2026-12-28');
 assert.equal(weekStart(at),'2027-01-04');
