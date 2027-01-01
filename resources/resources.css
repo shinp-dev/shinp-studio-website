@@ -45,3 +45,8 @@
 .manga-resource-art small { font-size:.6rem; font-weight:600; letter-spacing:.12em; }
 .manga-resource-art strong { font-size:1.65rem; font-weight:600; letter-spacing:-.05em; line-height:1.35; }
 .manga-resource-art > span { font-size:.75rem; color:var(--muted); border-top:1px solid var(--line); padding-top:8px; }
+
+.resource-checklist-definition { display:grid; grid-template-columns:minmax(110px,.65fr) minmax(0,2fr); gap:8px 18px; margin-block:16px; }
+.resource-checklist-definition dt { font-weight:600; }
+.resource-checklist-definition dd { margin:0; color:var(--muted); }
+@media(max-width:600px){.resource-checklist-definition { display:block; }.resource-checklist-definition dt { margin-top:12px; }.resource-checklist-definition dd { margin-top:4px; }}
