@@ -1,12 +1,21 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {stageData,stageForWeek,weekStart,points} from '../games/tama-storm/stages.mjs';
-import {Game,P,WEB_BALL_SPEED} from '../games/tama-storm/engine.mjs';
+import {Game,P,WEB_BALL_SPEEDS,DEFAULT_DIFFICULTY} from '../games/tama-storm/engine.mjs';
 import {validateEntry,updateTop,publicRows,rotate,cleanName,snapshot} from '../leaderboard/core.mjs';
-assert.equal(WEB_BALL_SPEED,0.8);
-const speedTest=new Game(stageData.stages[0]);
-assert(Math.abs(Math.hypot(speedTest.balls[0].vx,speedTest.balls[0].vy)-780*0.8)<1e-6);
-speedTest.serve(false);assert(Math.abs(Math.hypot(speedTest.balls[1].vx,speedTest.balls[1].vy)-870*0.8)<1e-6);
+assert.deepEqual(WEB_BALL_SPEEDS,{beginner:.2,intermediate:.5,advanced:.8});
+assert.equal(DEFAULT_DIFFICULTY,'beginner');
+for(const [mode,factor] of Object.entries(WEB_BALL_SPEEDS)){
+ const g=new Game(stageData.stages[0],mode);
+ assert(Math.abs(Math.hypot(g.balls[0].vx,g.balls[0].vy)-780*factor)<1e-6);
+ g.serve(false);assert(Math.abs(Math.hypot(g.balls[1].vx,g.balls[1].vy)-870*factor)<1e-6);
+ const speed=780*factor,ball={vx:-speed,vy:0};
+ g.nudgeHorizontal(ball);assert(ball.vx<0);assert(Math.abs(Math.hypot(ball.vx,ball.vy)-speed)<1e-6);assert(Math.abs(ball.vy)/speed>=.22-1e-9&&Math.abs(ball.vy)/speed<=.4+1e-9);
+ const normal={vx:speed*.6,vy:speed*.8};g.nudgeHorizontal(normal);assert.deepEqual(normal,{vx:speed*.6,vy:speed*.8});
+ g.balls=[];g.add(P.R-P.RAD-0.5,400,speed,0);g.tick(false);assert(g.balls[0].vx<0);assert(Math.abs(g.balls[0].vy)/speed>=.22-1e-9);
+ const px=g.px;g.aim=px+100;g.tick(false);assert(Math.abs(g.px-px-960*P.DT)<1e-6);
+}
+assert.throws(()=>new Game(stageData.stages[0],'cheat'),RangeError);
 const at=Date.parse('2027-01-04T00:00:00+09:00');
 assert.equal(weekStart(at-1),'2026-12-28');
 assert.equal(weekStart(at),'2027-01-04');
