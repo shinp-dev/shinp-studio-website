@@ -11,6 +11,7 @@ const sourceFiles = [
   'index.html', 'styles.css', 'product-pages.css', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml',
   'games/tama-storm/index.html', 'games/tama-storm/game.css', 'games/tama-storm/config.mjs', 'games/tama-storm/stages.mjs', 'games/tama-storm/engine.mjs', 'games/tama-storm/play.mjs',
   'resources/index.html', 'resources/resources.css',
+  'resources/mobile-battery-comparison/index.html', 'resources/mobile-battery-comparison/comparison.css', 'resources/mobile-battery-comparison/comparison_2026-12-29.csv',
   'resources/smartphone-support/index.html', 'resources/smartphone-support/support.css', 'resources/smartphone-support/support.js', 'resources/smartphone-support/smartphone_support_jp_2026-12-28.csv',
   'resources/manga-guide/index.html', 'resources/manga-guide/guide.css', 'resources/manga-guide/guide.js',
   'resources/privacy-checklist/index.html', 'resources/privacy-checklist/privacy-checklist.pdf', 'resources/privacy-checklist/preview.png',
